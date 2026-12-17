@@ -1,4 +1,4 @@
-# Shopping App — React Hooks State Lab
+# Shopping App - React Hooks State Lab
 
 A React + Vite shopping app built with `useState`. It implements the three
 required interactions from the lab:
@@ -7,8 +7,18 @@ required interactions from the lab:
 2. Add-to-cart buttons with cart messages.
 3. Category filtering with a dropdown.
 
+**Repository:** <https://github.com/asmanmustafa/react-hooks-state-lab>
+
 This repository is a fork of the official starter:
 [`learn-co-curriculum/lab-react-hooks-state`](https://github.com/learn-co-curriculum/lab-react-hooks-state).
+
+## AI assistance disclosure
+
+AI assistance was used to help develop parts of this lab, including code
+suggestions, component structure, styling, and documentation. This assistance was
+not disclosed in the original submission. I am responsible for the final code and
+am documenting the assistance here for transparency. The final implementation
+runs locally and all four tests pass.
 
 ## Clone and run
 
@@ -53,7 +63,7 @@ selected category.
 | Feature | Acceptance criteria |
 | --- | --- |
 | **Dark mode toggle** | Clicking the button switches the label between **Toggle Dark Mode** and **Toggle Light Mode**. The app container switches between the `light` and `dark` theme classes, changing its background and text colors. |
-| **Add to cart** | Each product card has an **Add to Cart** button. Clicking it adds that product to the cart, which displays **`<product> is in your cart.`** — for example, **Milk is in your cart.** |
+| **Add to cart** | Each product card has an **Add to Cart** button. Clicking it adds that product to the cart, which displays **`<product> is in your cart.`** - for example, **Milk is in your cart.** |
 | **Category filter** | The dropdown contains **All**, **Fruits**, and **Dairy**. Selecting a category renders only products in that category. |
 | **Empty filter state** | If no products match, the list displays **No products available in this category.** |
 | **Cart total (bonus)** | The cart displays the number of unique products it contains. |
@@ -72,7 +82,7 @@ Out of scope:
 - A backend, authentication, or checkout.
 - Persisting the cart or theme after a refresh.
 - Product quantities, editing, or removing cart items.
-- Custom Material UI components — the optional challenge is not required for the
+- Custom Material UI components - the optional challenge is not required for the
   four automated tests.
 
 ---
@@ -83,11 +93,11 @@ Out of scope:
 
 ```text
 App
-├── DarkModeToggle
-├── ProductList
-│   ├── ProductCard (Apple)
-│   └── ProductCard (Milk)
-└── Cart
+|-- DarkModeToggle
+|-- ProductList
+|   |-- ProductCard (Apple)
+|   `-- ProductCard (Milk)
+`-- Cart
 ```
 
 ### State ownership
@@ -108,12 +118,12 @@ down as props:
 
 ### Event and data flow
 
-1. **Theme** — `DarkModeToggle` calls `onToggle` on click. `App` flips
+1. **Theme** - `DarkModeToggle` calls `onToggle` on click. `App` flips
    `isDarkMode`, updates the button label, and applies `app light` or `app dark`.
-2. **Cart** — `ProductCard` calls `onAddToCart(product)` on click. `App` checks
+2. **Cart** - `ProductCard` calls `onAddToCart(product)` on click. `App` checks
    whether the product is already in `cartItems`; if not, it appends it. `Cart`
    renders one **`<product> is in your cart.`** line per item and a total.
-3. **Filter** — the `<select>` calls `setSelectedCategory` in its `onChange`.
+3. **Filter** - the `<select>` calls `setSelectedCategory` in its `onChange`.
    `App` derives `filteredProducts` from `sampleProducts` and passes only the
    matching products to `ProductList`.
 
@@ -142,27 +152,27 @@ a `price`, a `category`, and an `inStock` flag.
 
 ```text
 react-hooks-state-lab/
-├── public/
-├── src/
-│   ├── __tests__/
-│   │   └── indexTest.js
-│   ├── components/
-│   │   ├── Cart.jsx
-│   │   ├── DarkModeToggle.jsx
-│   │   ├── ProductCard.jsx
-│   │   └── ProductList.jsx
-│   ├── styles/
-│   │   └── ProductCard.module.css
-│   ├── App.css
-│   ├── App.jsx
-│   ├── index.css
-│   └── main.jsx
-├── .babelrc
-├── index.html
-├── jest.config.json
-├── package.json
-├── package-lock.json
-└── vite.config.js
+|-- public/
+|-- src/
+|   |-- __tests__/
+|   |   `-- indexTest.js
+|   |-- components/
+|   |   |-- Cart.jsx
+|   |   |-- DarkModeToggle.jsx
+|   |   |-- ProductCard.jsx
+|   |   `-- ProductList.jsx
+|   |-- styles/
+|   |   `-- ProductCard.module.css
+|   |-- App.css
+|   |-- App.jsx
+|   |-- index.css
+|   `-- main.jsx
+|-- .babelrc
+|-- index.html
+|-- jest.config.json
+|-- package.json
+|-- package-lock.json
+`-- vite.config.js
 ```
 
 ### Implementation highlights
@@ -272,7 +282,7 @@ test ids stable.
 - [x] Code pushed to `main`.
 - [x] All four Jest tests pass.
 - [x] Production build passes.
-- [x] README documents Tasks 1–4 and the test results.
+- [x] README documents Tasks 1-4 and the test results.
 - [ ] Submit the repository through Canvas/CodeGrade.
 
 ---
@@ -291,6 +301,6 @@ test ids stable.
 
 ## Author
 
-**Asman Mustafa** — [github.com/asmanmustafa](https://github.com/asmanmustafa)
+**Asman Mustafa** - [github.com/asmanmustafa](https://github.com/asmanmustafa)
 
 Built for the Moringa School React hooks state lab.
